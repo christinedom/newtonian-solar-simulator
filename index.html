@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Solar System Simulator</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: black;
+      }
+
+      #info {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        color: white;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 10px 14px;
+        border-radius: 10px;
+        z-index: 10;
+        max-width: 320px;
+        line-height: 1.4;
+      }
+
+      #controls-panel {
+        position: absolute;
+        left: 16px;
+        top: 92px;
+        width: 250px;
+        color: white;
+        background: rgba(0, 0, 0, 0.72);
+        padding: 14px;
+        border-radius: 12px;
+        z-index: 10;
+        line-height: 1.6;
+        box-shadow: 0 0 12px rgba(255,255,255,0.08);
+      }
+
+      #controls-panel h3 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+      }
+
+      #controls-panel label {
+        display: block;
+        margin: 4px 0;
+        cursor: pointer;
+      }
+
+      #controls-panel button {
+        margin-top: 10px;
+        margin-right: 8px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #pause-button {
+        background: rgba(255, 255, 255, 0.9);
+        color: black;
+      }
+
+      #apply-button {
+        background: #4da3ff;
+        color: white;
+      }
+
+      #selected {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        color: white;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 10px 14px;
+        border-radius: 10px;
+        z-index: 10;
+        min-width: 180px;
+        text-align: left;
+      }
+
+      #stats-panel {
+        position: absolute;
+        right: 16px;
+        top: 76px;
+        width: 260px;
+        color: white;
+        background: rgba(0, 0, 0, 0.72);
+        padding: 14px;
+        border-radius: 12px;
+        z-index: 10;
+        line-height: 1.55;
+        box-shadow: 0 0 12px rgba(255,255,255,0.08);
+      }
+
+      #stats-panel h3 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+      }
+
+      #stats-panel p {
+        margin: 6px 0;
+      }
+
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="info">
+      Real Newtonian gravity simulation.<br />
+      Drag to rotate. Scroll to zoom. Click a planet to inspect it.
+    </div>
+
+    <div id="controls-panel">
+      <h3>Planet Selection</h3>
+
+      <label><input type="checkbox" id="all-planets" /> All Planets</label>
+      <label><input type="checkbox" class="planet-checkbox" value="mercury" /> Mercury</label>
+      <label><input type="checkbox" class="planet-checkbox" value="venus" /> Venus</label>
+      <label><input type="checkbox" class="planet-checkbox" value="earth" /> Earth</label>
+      <label><input type="checkbox" class="planet-checkbox" value="mars" /> Mars</label>
+      <label><input type="checkbox" class="planet-checkbox" value="jupiter" /> Jupiter</label>
+      <label><input type="checkbox" class="planet-checkbox" value="saturn" /> Saturn</label>
+      <label><input type="checkbox" class="planet-checkbox" value="uranus" /> Uranus</label>
+      <label><input type="checkbox" class="planet-checkbox" value="neptune" /> Neptune</label>
+
+      <button id="apply-button">Apply Selection</button>
+      <button id="pause-button">Pause</button>
+    </div>
+
+    <div id="selected">Selected: None</div>
+
+    <div id="stats-panel">
+      <h3>Planet Stats</h3>
+      <p>Click a planet to view details.</p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
